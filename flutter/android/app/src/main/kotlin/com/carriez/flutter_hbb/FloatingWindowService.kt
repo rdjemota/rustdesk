@@ -1,4 +1,4 @@
-package com.carriez.flutter_hbb
+package br.com.softjem.ipmrmt
 
 import android.annotation.SuppressLint
 import android.app.PendingIntent

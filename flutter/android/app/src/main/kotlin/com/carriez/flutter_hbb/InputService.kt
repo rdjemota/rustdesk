@@ -1,4 +1,4 @@
-package com.carriez.flutter_hbb
+package br.com.softjem.ipmrmt
 
 /**
  * Handle remote input and dispatch android gesture
