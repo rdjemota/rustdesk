@@ -699,6 +699,10 @@ String formatDurationToTime(Duration duration) {
   return "${totalTime.toString().padLeft(2, "0")}:${mins.toString().padLeft(2, "0")}:${secs.toString().padLeft(2, "0")}";
 }
 
+// True when the current session was started by a deep link (e.g. from the
+// IPMon agent); closing it then returns to the app that opened IPMRmt. (JEM)
+bool gOpenedByDeepLink = false;
+
 closeConnection({String? id}) {
   if (isAndroid || isIOS) {
     () async {
@@ -707,6 +711,10 @@ closeConnection({String? id}) {
       gFFI.chatModel.hideChatOverlay();
       Navigator.popUntil(globalKey.currentContext!, ModalRoute.withName("/"));
       stateGlobal.isInMainPage = true;
+      if (isAndroid && gOpenedByDeepLink) {
+        gOpenedByDeepLink = false;
+        SystemNavigator.pop(); // back to the app that fired the deep link (JEM)
+      }
     }();
   } else {
     if (isWeb) {
@@ -2499,6 +2507,7 @@ List<String>? urlLinkToCmdArgs(Uri uri) {
   }
 
   if (isMobile && id != null) {
+    gOpenedByDeepLink = true;  // (JEM)
     final forceRelay = queryParameters["relay"] != null;
     final password = queryParameters["password"];
     final loginMethod = requestApproval ? 'request-approval' : '';
