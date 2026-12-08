@@ -1,6 +1,6 @@
 [package]
 name = "ipmrmt"
-version = "1.5.4"
+version = "1.5.5"
 authors = ["ipmrmt <contato@softjem.com.br>"]
 edition = "2021"
 build= "build.rs"
