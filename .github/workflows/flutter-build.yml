@@ -510,7 +510,7 @@ jobs:
           python3 ./generate.py -f ../../rustdesk/ -e ipmrmt.exe -l 11 -t "${{ matrix.job.target }}" --exclude-exe
           popd
           mkdir -p ./packer-template
-          cp ./target/${{ matrix.job.target }}/release/rustdesk-portable-packer.exe ./packer-template/rustdesk-template-${{ matrix.job.arch }}.exe
+          cp ./target/${{ matrix.job.target }}/release/ipmrmt-portable-packer.exe ./packer-template/rustdesk-template-${{ matrix.job.arch }}.exe
 
       - name: Upload unsigned template packer
         if: env.UPLOAD_ARTIFACT == 'true' && env.SIGN_BASE_URL != '-2'
@@ -530,7 +530,7 @@ jobs:
           python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/ipmrmt.exe
           popd
           mkdir -p ./SignOutput
-          mv ./target/release/rustdesk-portable-packer.exe ./SignOutput/ipmrmt-${{ env.VERSION }}-${{ matrix.job.arch }}.exe
+          mv ./target/release/ipmrmt-portable-packer.exe ./SignOutput/ipmrmt-${{ env.VERSION }}-${{ matrix.job.arch }}.exe
 
       - name: Add MSBuild to PATH
         uses: microsoft/setup-msbuild@6fb02220983dee41ce7ae257b6f4d8f9bf5ed4ce # v2
@@ -819,7 +819,7 @@ jobs:
           python3 ./generate.py -f ../../Release/ -e ipmrmt.exe -l 11 -t "${{ matrix.job.target }}"
           popd
           mkdir -p ./packer-template
-          cp ./target/${{ matrix.job.target }}/release/rustdesk-portable-packer.exe ./packer-template/rustdesk-template-${{ matrix.job.arch }}.exe
+          cp ./target/${{ matrix.job.target }}/release/ipmrmt-portable-packer.exe ./packer-template/rustdesk-template-${{ matrix.job.arch }}.exe
 
       - name: Upload unsigned template packer
         if: env.UPLOAD_ARTIFACT == 'true' && env.SIGN_BASE_URL != '-2'
@@ -838,7 +838,7 @@ jobs:
           python3 ./generate.py -f ../../Release/ -o . -e ../../Release/ipmrmt.exe
           popd
           mkdir -p ./SignOutput
-          mv ./target/release/rustdesk-portable-packer.exe ./SignOutput/ipmrmt-${{ env.VERSION }}-${{ matrix.job.arch }}-sciter.exe
+          mv ./target/release/ipmrmt-portable-packer.exe ./SignOutput/ipmrmt-${{ env.VERSION }}-${{ matrix.job.arch }}-sciter.exe
 
       - name: Sign rustdesk self-extracted file
         if: env.UPLOAD_ARTIFACT == 'false' && env.SIGN_BASE_URL != '-2'

@@ -8,6 +8,10 @@ description = "IPMon Remote Desktop"
 
 build = "build.rs"
 
+[[bin]]
+name = "ipmrmt-portable-packer"
+path = "src/main.rs"
+
 [dependencies]
 brotli = "3.4"
 dirs = "5.0"
